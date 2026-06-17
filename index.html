@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprenda Música Premium - Desenvolvido por Wender</title>
+    <style>
+        /* ==========================================================================
+           1. VARIÁVEIS DE TEMA CLARO E RESET GERAL
+           ========================================================================== */
+        :root {
+            --bg-body: #f8fafc;
+            --bg-surface: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --key-white: #ffffff;
+            --key-black: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* ==========================================================================
+           2. CABEÇALHO E NAVEGAÇÃO
+           ========================================================================== */
+        header {
+            background-color: var(--bg-surface);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* ==========================================================================
+           3. SEÇÃO HERO (DESTAQUE COM IMAGEM)
+           ========================================================================== */
+        .hero {
+            position: relative;
+            height: 70vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background: linear-gradient(rgba(30, 41, 59, 0.7), rgba(30, 41, 59, 0.8)), 
+                        url('https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #e2e8f0;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.2s, background 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           4. ESTRUTURA DAS SEÇÕES PRINCIPAIS
+           ========================================================================== */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 20px;
+        }
+
+        section {
+            margin-bottom: 5rem;
+            background: var(--bg-surface);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================================================
+           5. PIANO VIRTUAL
+           ========================================================================== */
+        .piano-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .piano {
+            display: flex;
+            position: relative;
+            background-color: #0f172a;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .key {
+            height: 250px;
+            width: 60px;
+            border-radius: 0 0 8px 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            user-select: none;
+            transition: background 0.1s;
+        }
+
+        .key.white {
+            background-color: var(--key-white);
+            color: var(--text-secondary);
+            border: 1px solid #cbd5e1;
+            z-index: 1;
+        }
+
+        .key.white.active {
+            background-color: #e2e8f0;
+            box-shadow: inset 0 3px 5px rgba(0,0,0,0.2);
+        }
+
+        .key.black {
+            background-color: var(--key-black);
+            color: white;
+            height: 150px;
+            width: 40px;
+            margin-left: -20px;
+            margin-right: -20px;
+            z-index: 2;
+            font-size: 0.8rem;
+            padding-bottom: 10px;
+            border: 1px solid #000;
+            box-shadow: inset 0 -2px 5px rgba(255,255,255,0.2);
+        }
+
+        .key.black.active {
+            background-color: #334155;
+        }
+
+        /* ==========================================================================
+           6. GALERIA E TEORIA COM IMAGENS
+           ========================================================================== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .theory-text h3 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .theory-text p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.9);
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        /* ==========================================================================
+           7. DICIONÁRIO DE ACORDES
+           ========================================================================== */
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        select {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-body);
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .chord-result {
+            background: var(--bg-body);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            letter-spacing: 5px;
+            border: 2px dashed var(--border-color);
+        }
+
+        /* ==========================================================================
+           8. QUIZ PREMIUM
+           ========================================================================== */
+        .quiz-container {
+            background: #f8fafc;
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .quiz-question {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-btn {
+            background: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: #eff6ff;
+        }
+
+        /* ==========================================================================
+           9. RODAPÉ
+           ========================================================================== */
+        footer {
+            background: var(--text-primary);
+            color: white;
+            text-align: center;
+            padding: 3rem 20px;
+        }
+
+        .dev-credit {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            font-weight: 800;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { display: none; }
+            .quiz-options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+            MúsicaPremium
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#teoria">Teoria</a></li>
+                <li><a href="#instrumentos">Instrumentos</a></li>
+                <li><a href="#piano">Piano Virtual</a></li>
+                <li><a href="#acordes">Acordes</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Descubra o Poder da Música</h1>
+            <p>Uma plataforma interativa, visual e moderna para você dominar as notas, escalas e ritmos. Projetada com a melhor tecnologia educacional.</p>
+            <a href="#piano" class="btn-primary">Começar a Tocar Agora</a>
+        </div>
+    </section>
+
+    <main>
+        <section id="teoria">
+            <div class="section-header">
+                <h2>Fundamentos Visuais</h2>
+                <p>Entenda a música através da teoria e da prática.</p>
+            </div>
+            
+            <div class="grid-2">
+                <div class="theory-text">
+                    <h3>A Partitura e as Claves</h3>
+                    <p>A pauta musical (ou pentagrama) é formada por cinco linhas e quatro espaços. É nela que escrevemos as notas musicais.</p>
+                    <p>As <strong>Claves</strong> (como a de Sol e a de Fá) no início da pauta determinam o nome das notas nas linhas e nos espaços. A Clave de Sol é geralmente usada para sons agudos (como violino, flauta e a mão direita do piano).</p>
+                    <p>As notas principais que formam a base do nosso sistema ocidental são: <strong>Dó, Ré, Mi, Fá, Sol, Lá, Si.</strong></p>
+                </div>
+                <div class="theory-image">
+                    <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=800&q=80" alt="Partitura Musical Antiga">
+                </div>
+            </div>
+        </section>
+
+        <section id="instrumentos">
+            <div class="section-header">
+                <h2>Famílias de Instrumentos</h2>
+                <p>Conheça os principais instrumentos usados nas composições modernas e clássicas.</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=500&q=80" alt="Violão">
+                    <div class="gallery-caption">Cordas: Violão Mapeado</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=500&q=80" alt="Piano de Cauda">
+                    <div class="gallery-caption">Teclas: Piano de Cauda</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=500&q=80" alt="Bateria">
+                    <div class="gallery-caption">Percussão: Bateria Acústica</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1460036521480-c4c508acfa92?auto=format&fit=crop&w=500&q=80" alt="Saxofone">
+                    <div class="gallery-caption">Sopro: Saxofone Alto</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="piano">
+            <div class="section-header">
+                <h2>O Sintetizador Web</h2>
+                <p>Utilize o teclado do seu computador para gerar áudio real no navegador.</p>
+            </div>
+            
+            <div class="piano-wrapper">
+                <div class="piano" id="teclado-virtual">
+                    </div>
+                <p style="margin-top: 20px; color: var(--text-secondary);">
+                    <strong>Mapeamento:</strong> A=Dó, W=Dó#, S=Ré, E=Ré#, D=Mi, F=Fá, T=Fá#, G=Sol, Y=Sol#, H=Lá, U=Lá#, J=Si, K=Dó(Agudo)
+                </p>
+            </div>
+        </section>
+
+        <section id="acordes">
+            <div class="section-header">
+                <h2>Construtor de Acordes</h2>
+                <p>O algoritmo calculará as notas precisas para o acorde selecionado.</p>
+            </div>
+
+            <div class="controls">
+                <select id="nota-tonica">
+                    <option value="C">Dó (C)</option>
+                    <option value="C#">Dó# / Réb</option>
+                    <option value="D">Ré (D)</option>
+                    <option value="Eb">Mib / Ré#</option>
+                    <option value="E">Mi (E)</option>
+                    <option value="F">Fá (F)</option>
+                    <option value="F#">Fá# / Solb</option>
+                    <option value="G">Sol (G)</option>
+                    <option value="Ab">Láb / Sol#</option>
+                    <option value="A">Lá (A)</option>
+                    <option value="Bb">Sib / Lá#</option>
+                    <option value="B">Si (B)</option>
+                </select>
+
+                <select id="tipo-acorde">
+                    <option value="maior">Maior</option>
+                    <option value="menor">Menor (m)</option>
+                    <option value="diminuto">Diminuto (dim)</option>
+                    <option value="aumentado">Aumentado (aug)</option>
+                    <option value="setima">Com 7ª Menor (7)</option>
+                    <option value="setimaMaior">Com 7ª Maior (maj7)</option>
+                    <option value="sus4">Suspensa 4 (sus4)</option>
+                    <option value="add9">Adiciona 9ª (add9)</option>
+                </select>
+
+                <button class="btn-primary" id="btn-calcular">Calcular & Tocar</button>
+            </div>
+
+            <div class="chord-result" id="resultado-acorde">
+                Pronto para calcular
+            </div>
+        </section>
+
+        <section id="quiz">
+            <div class="section-header">
+                <h2>Desafio Musical</h2>
+                <p>Teste o que você aprendeu com este sistema educativo.</p>
+            </div>
+
+            <div class="quiz-container">
+                <div id="pergunta-texto" class="quiz-question">Clique no botão para iniciar a avaliação.</div>
+                <div id="opcoes-container" class="quiz-options">
+                    </div>
+                <br>
+                <button class="btn-primary" id="btn-iniciar-quiz" style="margin-top: 20px;">Iniciar Desafio</button>
+                <div id="resultado-quiz" style="margin-top: 20px; font-size: 1.2rem; font-weight: bold; color: var(--accent-color);"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto de Tecnologia e Educação Musical - Interface Gráfica Clara</p>
+        <p>Desenvolvido com ❤️ e muita programação.</p>
+        <div class="dev-credit">Desenvolvido por wender</div>
+    </footer>
+
+    <script>
+        // 1. CONFIGURAÇÃO DA WEB AUDIO API
+        // Instancia o contexto de áudio do navegador
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Frequências exatas para afinação padrão A4 = 440Hz
+        const frequencias = {
+            'C3': 130.81, 'C#3': 138.59, 'D3': 146.83, 'Eb3': 155.56, 'E3': 164.81, 'F3': 174.61, 'F#3': 185.00, 'G3': 196.00, 'Ab3': 207.65, 'A3': 220.00, 'Bb3': 233.08, 'B3': 246.94,
+            'C4': 261.63, 'C#4': 277.18, 'D4': 293.66, 'Eb4': 311.13, 'E4': 329.63, 'F4': 349.23, 'F#4': 369.99, 'G4': 392.00, 'Ab4': 415.30, 'A4': 440.00, 'Bb4': 466.16, 'B4': 493.88,
+            'C5': 523.25, 'C#5': 554.37, 'D5': 587.33, 'Eb5': 622.25, 'E5': 659.25, 'F5': 698.46, 'F#5': 739.99, 'G5': 783.99, 'Ab5': 830.61, 'A5': 880.00, 'Bb5': 932.33, 'B5': 987.77
+        };
+
+        // Função de síntese sonora com envelope (evita cliques de áudio)
+        function tocarNotaFrequencia(freq) {
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+            
+            const oscilador = audioContext.createOscillator();
+            const ganho = audioContext.createGain();
+            
+            oscilador.type = 'triangle'; // Timbre mais suave
+            oscilador.frequency.value = freq;
+            
+            // Envelope ADSR Básico (Attack, Decay, Sustain, Release)
+            const tempoAtual = audioContext.currentTime;
+            ganho.gain.setValueAtTime(0, tempoAtual);
+            ganho.gain.linearRampToValueAtTime(0.7, tempoAtual + 0.05); // Attack rápido
+            ganho.gain.exponentialRampToValueAtTime(0.001, tempoAtual + 1.5); // Fade out suave
+            
+            oscilador.connect(ganho);
+            ganho.connect(audioContext.destination);
+            
+            oscilador.start(tempoAtual);
+            oscilador.stop(tempoAtual + 1.5);
+        }
+
+        // 2. CONSTRUÇÃO DO PIANO VIRTUAL
+        const layoutTeclado = [
+            { id: 'C4', tipo: 'white', atalho: 'a', rotulo: 'C' },
+            { id: 'C#4', tipo: 'black', atalho: 'w', rotulo: 'C#' },
+            { id: 'D4', tipo: 'white', atalho: 's', rotulo: 'D' },
+            { id: 'Eb4', tipo: 'black', atalho: 'e', rotulo: 'D#' },
+            { id: 'E4', tipo: 'white', atalho: 'd', rotulo: 'E' },
+            { id: 'F4', tipo: 'white', atalho: 'f', rotulo: 'F' },
+            { id: 'F#4', tipo: 'black', atalho: 't', rotulo: 'F#' },
+            { id: 'G4', tipo: 'white', atalho: 'g', rotulo: 'G' },
+            { id: 'Ab4', tipo: 'black', atalho: 'y', rotulo: 'G#' },
+            { id: 'A4', tipo: 'white', atalho: 'h', rotulo: 'A' },
+            { id: 'Bb4', tipo: 'black', atalho: 'u', rotulo: 'A#' },
+            { id: 'B4', tipo: 'white', atalho: 'j', rotulo: 'B' },
+            { id: 'C5', tipo: 'white', atalho: 'k', rotulo: 'C' }
+        ];
+
+        const containerTeclado = document.getElementById('teclado-virtual');
+        const mapaTeclas = {};
+
+        layoutTeclado.forEach(tecla => {
+            const elDiv = document.createElement('div');
+            elDiv.className = `key ${tecla.tipo}`;
+            elDiv.textContent = tecla.rotulo;
+            
+            // Lógica de Mouse
+            elDiv.addEventListener('mousedown', () => {
+                tocarNotaFrequencia(frequencias[tecla.id]);
+                elDiv.classList.add('active');
+            });
+            elDiv.addEventListener('mouseup', () => elDiv.classList.remove('active'));
+            elDiv.addEventListener('mouseleave', () => elDiv.classList.remove('active'));
+
+            containerTeclado.appendChild(elDiv);
+            
+            // Registra para o teclado do PC
+            mapaTeclas[tecla.atalho] = {
+                elemento: elDiv,
+                frequencia: frequencias[tecla.id]
+            };
+        });
+
+        // Eventos de Teclado (Digitação)
+        document.addEventListener('keydown', (evento) => {
+            if (evento.repeat) return;
+            const teclaDetectada = mapaTeclas[evento.key.toLowerCase()];
+            if (teclaDetectada) {
+                tocarNotaFrequencia(teclaDetectada.frequencia);
+                teclaDetectada.elemento.classList.add('active');
+            }
+        });
+
+        document.addEventListener('keyup', (evento) => {
+            const teclaDetectada = mapaTeclas[evento.key.toLowerCase()];
+            if (teclaDetectada) {
+                teclaDetectada.elemento.classList.remove('active');
+            }
+        });
+
+        // 3. ALGORITMO DE TEORIA MUSICAL (ACORDES)
+        const escalaCromatica = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+        
+        // As fórmulas representam a distância em semitons da nota raiz
+        const dicionarioAcordes = {
+            'maior': [0, 4, 7],
+            'menor': [0, 3, 7],
+            'diminuto': [0, 3, 6],
+            'aumentado': [0, 4, 8],
+            'setima': [0, 4, 7, 10],
+            'setimaMaior': [0, 4, 7, 11],
+            'sus4': [0, 5, 7],
+            'add9': [0, 4, 7, 14] // 14 semitons é a 9ª (uma oitava + 2 semitons)
+        };
+
+        document.getElementById('btn-calcular').addEventListener('click', () => {
+            const notaRaiz = document.getElementById('nota-tonica').value;
+            const tipo = document.getElementById('tipo-acorde').value;
+            
+            const indiceRaiz = escalaCromatica.indexOf(notaRaiz);
+            const formula = dicionarioAcordes[tipo];
+            
+            // Calcula as notas textuais do acorde
+            const notasDoAcorde = formula.map(intervalo => {
+                const indiceFinal = (indiceRaiz + intervalo) % 12;
+                return escalaCromatica[indiceFinal];
+            });
+
+            // Mostra na tela
+            document.getElementById('resultado-acorde').textContent = notasDoAcorde.join(' - ');
+
+            // Toca o acorde em bloco
+            setTimeout(() => {
+                formula.forEach(intervalo => {
+                    // Calcula a nota para tocar com base na oitava 4
+                    // Se passar de 12 semitons, vai para a oitava 5
+                    const oitavaAdicional = Math.floor((indiceRaiz + intervalo) / 12);
+                    const indiceNota = (indiceRaiz + intervalo) % 12;
+                    const nomeNota = escalaCromatica[indiceNota];
+                    const notaFrequencia = nomeNota + (4 + oitavaAdicional);
+                    
+                    if (frequencias[notaFrequencia]) {
+                        tocarNotaFrequencia(frequencias[notaFrequencia]);
+                    }
+                });
+            }, 100);
+        });
+
+        // 4. SISTEMA DE AVALIAÇÃO (QUIZ)
+        const bancoDePerguntas = [
+            {
+                pergunta: "Qual símbolo define as notas nas linhas e espaços da partitura?",
+                opcoes: ["Compasso", "Clave", "Sustenido", "Bemol"],
+                correta: 1
+            },
+            {
+                pergunta: "A nota que está meio tom (1 semitom) acima do Fá é o:",
+                opcoes: ["Mi", "Sol", "Fá Sustenido (F#)", "Sol Bemol (Gb)"],
+                correta: 2
+            },
+            {
+                pergunta: "Em um piano, o que representam as teclas pretas?",
+                opcoes: ["Notas graves", "Acidentes musicais (Sustenidos/Bemóis)", "Acordes maiores", "Pausas"],
+                correta: 1
+            },
+            {
+                pergunta: "Um acorde Maior é formado por quais intervalos?",
+                opcoes: ["Tônica, 3ª Menor, 5ª", "Tônica, 4ª, 8ª", "Tônica, 3ª Maior, 5ª Justa", "Apenas Tônica e 5ª"],
+                correta: 2
+            },
+            {
+                pergunta: "Qual é a família de instrumentos do Saxofone?",
+                opcoes: ["Cordas", "Sopro (Madeiras)", "Percussão", "Sopro (Metais)"],
+                correta: 1
+            }
+        ];
+
+        let indicePerguntaAtual = 0;
+        let pontuacaoJogador = 0;
+
+        const elPergunta = document.getElementById('pergunta-texto');
+        const elOpcoes = document.getElementById('opcoes-container');
+        const btnIniciar = document.getElementById('btn-iniciar-quiz');
+        const elResultado = document.getElementById('resultado-quiz');
+
+        function renderizarPergunta() {
+            // Verifica se o quiz acabou
+            if (indicePerguntaAtual >= bancoDePerguntas.length) {
+                elPergunta.textContent = "Avaliação Concluída!";
+                elOpcoes.innerHTML = "";
+                elResultado.innerHTML = `Você acertou ${pontuacaoJogador} de ${bancoDePerguntas.length} questões!<br>Desenvolvido por Wender.`;
+                btnIniciar.style.display = "inline-block";
+                btnIniciar.textContent = "Refazer Quiz";
+                return;
+            }
+
+            const questaoData = bancoDePerguntas[indicePerguntaAtual];
+            elPergunta.textContent = `${indicePerguntaAtual + 1}. ${questaoData.pergunta}`;
+            elOpcoes.innerHTML = ""; // Limpa opções anteriores
+
+            questaoData.opcoes.forEach((textoOpcao, indice) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-btn";
+                btn.textContent = textoOpcao;
+                btn.onclick = () => validarResposta(indice);
+                elOpcoes.appendChild(btn);
+            });
+        }
+
+        function validarResposta(indiceSelecionado) {
+            const indiceCorreto = bancoDePerguntas[indicePerguntaAtual].correta;
+            if (indiceSelecionado === indiceCorreto) {
+                pontuacaoJogador++;
+            }
+            indicePerguntaAtual++;
+            renderizarPergunta();
+        }
+
+        btnIniciar.addEventListener('click', () => {
+            indicePerguntaAtual = 0;
+            pontuacaoJogador = 0;
+            elResultado.textContent = "";
+            btnIniciar.style.display = "none";
+            renderizarPergunta();
+        });
+
+    </script>
+</body>
+</html>
